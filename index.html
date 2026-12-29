@@ -43,7 +43,7 @@
   <div id="thankyou-screen">Thank You for visiting savant.xzz! Come back soon for lowest prices.</div>
 
   <header>
-    <h1>savant.xzz</h1>
+    <h1>sasta_deal_finder</h1>
     <p class="subtitle">Automatically detects the lowest price across online shopping apps</p>
   </header>
 
@@ -261,7 +261,7 @@
 
       validProducts.forEach((item, index) => {
         const isLowest = index === 0;
-        const waLink = buildWhatsAppUrl(`Lowest price found on savant.xzz: ${item.title} at ${item.priceStr}! Check here: ${window.location.href}`);
+        const waLink = buildWhatsAppUrl(`Lowest price found on sasta_deal_finder: ${item.title} at ${item.priceStr}! Check here: ${window.location.href}`);
         
         const card = document.createElement('div');
         card.className = `card ${isLowest ? 'best-deal' : ''}`;
