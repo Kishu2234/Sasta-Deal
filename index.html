@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>sasta_deal_finder - Automatic Lowest Price Finder</title>
+  <title>Sasta Deals - Automatic Lowest Price Finder</title>
   <style>
     body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 15px; text-align: center; }
     header { margin: 10px 0 20px; }
@@ -37,13 +37,22 @@
     #thankyou-screen { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0f172a; color: #38bdf8; justify-content: center; align-items: center; font-size: 26px; font-weight: bold; z-index: 9999; padding: 20px; box-sizing: border-box; }
     footer { margin-top: 40px; padding-top: 15px; border-top: 1px solid #1e293b; font-size: 12px; color: #64748b; }
   </style>
+
+  <!-- Microsoft Clarity Live Views Tracker -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://clarity.ms"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "100qgyhf7n");
+  </script>
 </head>
 <body>
 
-  <div id="thankyou-screen">Thank You for visiting savant.xzz! Come back soon for lowest prices.</div>
+  <div id="thankyou-screen">Thank You for visiting Sasta Deals! Come back soon for lowest prices.</div>
 
   <header>
-    <h1>sasta_deal_finder</h1>
+    <h1>Sasta Deals</h1>
     <p class="subtitle">Automatically detects the lowest price across online shopping apps</p>
   </header>
 
@@ -55,12 +64,12 @@
   <div id="status" style="color: #fbbf24; margin: 10px 0; font-size: 14px;"></div>
   <div class="results" id="results"></div>
 
-  <!-- TODAY'S TRENDING DEALS (Auto-loaded with working links) -->
+  <!-- TODAY'S TRENDING DEALS -->
   <div class="section-title">🔥 Today's Viral Lowest Price Deals</div>
   <div class="deals-grid" id="trending-deals"></div>
 
   <footer>
-    Created by sasta_deal_finder | As an Amazon Associate I earn from qualifying purchases.
+    Sasta Deals | As an Amazon Associate we earn from qualifying purchases.
   </footer>
 
   <script>
@@ -101,7 +110,6 @@
       return url;
     }
 
-    // Trending Deals ko JavaScript se load karein taaki ek bhi link na kate aur 403 error na aaye
     function loadTrendingDeals() {
       const deals = [
         {
@@ -137,7 +145,7 @@
       grid.innerHTML = '';
 
       deals.forEach(d => {
-        const waLink = buildWhatsAppUrl(`Check ${d.title} at ${d.price} on savant.xzz! ${window.location.href}`);
+        const waLink = buildWhatsAppUrl(`Check ${d.title} at ${d.price} on Sasta Deals! ${window.location.href}`);
         const card = document.createElement('div');
         card.className = `card ${d.isBest ? 'best-deal' : ''}`;
         card.innerHTML = `
@@ -261,7 +269,7 @@
 
       validProducts.forEach((item, index) => {
         const isLowest = index === 0;
-        const waLink = buildWhatsAppUrl(`Lowest price found on sasta_deal_finder: ${item.title} at ${item.priceStr}! Check here: ${window.location.href}`);
+        const waLink = buildWhatsAppUrl(`Lowest price found on Sasta Deals: ${item.title} at ${item.priceStr}! Check here: ${window.location.href}`);
         
         const card = document.createElement('div');
         card.className = `card ${isLowest ? 'best-deal' : ''}`;
@@ -338,7 +346,6 @@
       }
     });
 
-    // Page khulte hi Trending Deals load karein
     loadTrendingDeals();
   </script>
 
